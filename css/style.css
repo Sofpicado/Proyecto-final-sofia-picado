@@ -1,0 +1,316 @@
+/* ===================================
+   VARIABLES & BASE
+=================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f5f0eb;           
+  --card: #ffffff;         
+  --border: rgba(0, 0, 0, 0.1); 
+  --primary: #b85c38;     
+  --secondary: #3a86ff;    
+  --text: #2e2e2e;         
+  --muted: #a8a8a8;        
+}
+
+body{
+  font-family:'Space Grotesk', system-ui, sans-serif;
+  background:radial-gradient(circle at top, #131a33, var(--bg));
+  color:var(--text);
+}
+
+/* ===================================
+   NAVBAR
+=================================== */
+.navbar{
+  background:rgba(15,20,40,.75)!important;
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar-brand{
+  font-weight:700;
+  color:var(--secondary)!important;
+  letter-spacing:1px;
+}
+
+.nav-link{
+  color:var(--text)!important;
+  opacity:.85;
+}
+
+.nav-link:hover,
+.nav-link.active{
+  opacity:1;
+  color:var(--secondary)!important;
+}
+
+/* ===================================
+   HERO
+=================================== */
+.hero{
+  min-height:70vh;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(135deg, rgba(124,124,255,.25), rgba(0,245,212,.15)),
+    radial-gradient(circle at right, #1c2455, transparent 60%);
+  border-bottom:1px solid var(--border);
+}
+
+.hero h1{
+  font-size:clamp(2.2rem,4vw,3.2rem);
+  font-weight:700;
+}
+
+.hero p{
+  color:var(--muted);
+}
+
+.hero img{
+  max-width:420px;
+  border-radius:1.5rem;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+/* ===================================
+   BUTTONS
+=================================== */
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border:none;
+  color:#000;
+  font-weight:600;
+  border-radius:999px;
+  padding:.7rem 1.5rem;
+}
+
+.btn-primary:hover{
+  filter:brightness(1.1);
+}
+
+/* ===================================
+   SECTIONS
+=================================== */
+section{
+  position:relative;
+}
+
+/* ===================================
+   CATEGORÍAS
+=================================== */
+.category-card{
+  text-decoration:none;
+  color:inherit;
+}
+
+.category-card .card{
+  background:var(--card);
+  backdrop-filter: blur(12px);
+  border:1px solid var(--border);
+  border-radius:2.2rem;           
+  transition:.35s ease;
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.category-card .card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 40px 90px rgba(0,0,0,.65);
+}
+
+.category-card img{
+  height:180px;
+  object-fit:cover;
+  border-radius:1.8rem;           
+}
+
+.category-card .card-title{
+  font-weight:700;
+  color:var(--secondary);
+}
+
+
+/* ===================================
+   TESTIMONIOS
+=================================== */
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+}
+
+.testimonial-card img {
+  border: 3px solid var(--secondary);
+}
+
+.testimonial-card h6 {
+  color: var(--primary);
+}
+
+.testimonial-card p {
+  color: var(--text);
+}
+
+/* ===================================
+   ABOUT
+=================================== */
+#page-about h1,
+#page-products h1{
+  font-weight:700;
+}
+
+#page-about section p{
+  color:var(--muted);
+}
+
+#page-about img{
+  border-radius:1.5rem;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+/* ===================================
+   PRODUCTOS
+=================================== */
+#productGrid .card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:1.5rem;
+  transition:.35s;
+}
+
+#productGrid .card:hover{
+  transform:translateY(-6px);
+}
+
+#productGrid img{
+  height:220px;
+  object-fit:contain;
+  padding:1rem;
+}
+
+/* ===================================
+   MODAL PRODUCTO — Texto legible
+=================================== */
+#productModal .modal-content {
+  background: var(--card);           
+  color: var(--text);                
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+}
+
+/* Título del producto */
+#productModal .modal-title {
+  color:#000000;
+  font-weight: 700;
+}
+
+/* Descripción del producto */
+#productModal #modalDescription {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Precio */
+#productModal .fw-bold {
+  color: var(--secondary);
+}
+
+/* Botón "Ver detalle" */
+#productModal .btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+footer{
+  background:#060914!important;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+footer a{
+  color:var(--secondary);
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+@media(max-width:768px){
+  .hero{
+    text-align:center;
+  }
+
+  .hero img{
+    margin-top:2rem;
+  }
+}
+
+/*A partir de acá se fuerzan cambios de colores especificos en textos o elementos*/
+
+/* Forzar textos del menú en blanco */
+.navbar .nav-link{
+  color: #ffffff !important;
+}
+
+/* Estado activo y hover */
+.navbar .nav-link:hover,
+.navbar .nav-link.active{
+  color: #ffffff !important;
+}
+
+/* Título Categorías en blanco */
+section h2.h4{
+  color: #ffffff;
+}
+
+/* Título Catálogo en blanco */
+section h1.h4{
+  color: #ffffff;
+}
+
+/* Líneas del menú hamburguesa en blanco */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Específico de index: cambia solo el lead del HERO en page-home */
+#page-home .hero p.lead {
+  color: #000000;
+}
+
+/* Color directo, específico de products */
+#page-products h1.h4 {
+  color: #ffffff;
+}
+
+/* Títulos principales y de sección (Nosotros, Historia, Misión) */
+#page-about h1,
+#page-about h3 {
+  color:#000000;
+}
+
+/* Párrafos de cada sección */
+#page-about section p {
+  color:#000000;
+}
+
+/* Título principal de la sección Contacto */
+#page-home #contact h2 {
+  color:#000;
+}
